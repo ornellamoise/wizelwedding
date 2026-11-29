@@ -32,7 +32,7 @@ function rsvp(){
    var cap=wrap.previousElementSibling;if(cap&&cap.tagName==='P')cap.textContent='Cochez les moments auxquels chacun participera.';
    var h2=document.createElement('input');h2.type='hidden';h2.name='Personnes';h2.value=people.join(', ');f.appendChild(h2);
    var st=document.createElement('style');
-   st.textContent='.wwfam{width:100%;display:flex;flex-direction:column}.wwp{padding:22px 0 18px;border-top:1px solid rgba(43,24,18,.14)}.wwfam .wwp:last-child{border-bottom:1px solid rgba(43,24,18,.14)}.wwn{font-family:"Instrument Serif",serif;font-size:24px;line-height:28px;letter-spacing:.02em;text-transform:uppercase;color:#000;margin:0 0 14px;text-align:center}.wwg2{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:6px 18px}.wwo{display:flex;align-items:center;gap:14px;position:relative;padding:10px 0;cursor:pointer}.wwl{font-family:"Instrument Serif",serif;font-size:24px;line-height:28px;letter-spacing:.01em;text-transform:uppercase;color:#C03325}';
+   st.textContent='.wwfam{width:100%;display:flex;flex-direction:column}.wwp{padding:22px 0 18px;border-top:1px solid rgba(0,0,0,.14)}.wwfam .wwp:last-child{border-bottom:1px solid rgba(0,0,0,.14)}.wwn{font-family:"Instrument Serif",serif;font-size:24px;line-height:28px;letter-spacing:.02em;text-transform:uppercase;color:#000;margin:0 0 14px;text-align:center}.wwg2{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:6px 18px}.wwo{display:flex;align-items:center;gap:14px;position:relative;padding:10px 0;cursor:pointer}.wwl{font-family:"Instrument Serif",serif;font-size:24px;line-height:28px;letter-spacing:.01em;text-transform:uppercase;color:#BF3326}';
    document.head.appendChild(st);
   }
  }
@@ -44,7 +44,7 @@ function open_(a){
  var fs=mob?'12.5px':'15px',h=mob?'42px':'60px',w=mob?'270px':'400px';
  var ff="font-family:Anybody,system-ui,sans-serif;font-variation-settings:'wdth' 125;font-weight:500;font-size:"+fs+";letter-spacing:.14em;text-transform:uppercase;";
  var st='box-sizing:border-box;border:1px solid #000;border-radius:0;background:transparent;color:#000;width:'+w+';max-width:100%;height:'+h+';padding:0 16px;'+ff;
- if(!document.getElementById('wwph')){var c=document.createElement('style');c.id='wwph';c.textContent='.btn-in input::placeholder{color:#000;opacity:.55;font-size:'+(mob?'11px':'15px')+';letter-spacing:'+(mob?'.1em':'.14em')+'}.btn-in input:focus{outline:2px solid #C03325;outline-offset:2px}';document.head.appendChild(c);}
+ if(!document.getElementById('wwph')){var c=document.createElement('style');c.id='wwph';c.textContent='.btn-in input::placeholder{color:#000;opacity:.55;font-size:'+(mob?'11px':'15px')+';letter-spacing:'+(mob?'.1em':'.14em')+'}.btn-in input:focus{outline:2px solid #BF3326;outline-offset:2px}';document.head.appendChild(c);}
  box.innerHTML='<form novalidate style="display:flex;flex-direction:column;align-items:center;gap:8px;width:100%"><input type="tel" inputmode="tel" autocomplete="tel" placeholder="Numéro de téléphone" aria-label="Numéro de téléphone" style="'+st+'text-align:center;'+(mob?'font-size:16px;':'')+'"><button type="submit" style="'+st+'cursor:pointer;text-align:center">Entrer</button><div class="e" role="alert" style="min-height:0;font:400 '+(mob?'15px':'17px')+' \'Instrument Serif\',serif;color:#000;text-align:center"></div></form>';
  var form=box.querySelector('form'),inp=box.querySelector('input'),err=box.querySelector('.e'),btn=box.querySelector('button');
 
@@ -64,7 +64,7 @@ function welcome(){
  var h=document.querySelector('header');if(!h)return;
  var m=location.pathname.indexOf('/m/')>=0,d=document.createElement('div');
  d.textContent='Bienvenue '+(guest.p||'');
- d.style.cssText="position:relative;z-index:1;text-align:center;font-family:'Instrument Serif',serif;font-weight:400;text-transform:uppercase;color:#C03325;"+(m?'font-size:18px;line-height:24px;letter-spacing:.1em;padding-top:23px;margin-bottom:-12px':'font-size:23px;line-height:30px;letter-spacing:.1em;padding-top:33px;margin-bottom:-18px');
+ d.style.cssText="position:relative;z-index:1;text-align:center;font-family:'Instrument Serif',serif;font-weight:400;text-transform:uppercase;color:#BF3326;"+(m?'font-size:18px;line-height:24px;letter-spacing:.1em;padding-top:23px;margin-bottom:-12px':'font-size:23px;line-height:30px;letter-spacing:.1em;padding-top:33px;margin-bottom:-18px');
  h.parentNode.insertBefore(d,h.nextSibling);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',welcome);else welcome();
@@ -121,7 +121,7 @@ function buildShell(target){
  if(!OKP.test(target))target='programme.html';
  if(NOMUSIC){location.href=target;return}
  var f=document.createElement('iframe');f.id='wwshell';f.src=target;
- f.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;background:#FCF7EC;z-index:100';
+ f.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;background:#FCF9F1;z-index:100';
  document.documentElement.style.overflow='hidden';document.body.appendChild(f);mbtn();
 }
 function shellInit(){

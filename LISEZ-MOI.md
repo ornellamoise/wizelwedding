@@ -16,4 +16,4 @@ Site statique (HTML/CSS, sans outil de build). Il suffit de déposer le contenu 
 4. Ajouter un nom de domaine, le HTTPS et, au besoin, des balises de partage (Open Graph).
 
 ## Charte
-Rouge `#C03325`, fond écru `#FCF7EC`, encre noire.
+Rouge `#BF3326`, fond écru `#FCF9F1`, encre noire.
