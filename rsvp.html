@@ -74,9 +74,11 @@ a{color:inherit;text-decoration:none}
 .qd{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .rest{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%}
 .quiz{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%}
-.qd:checked ~ .step2 .quiz{display:none}
-.qd:not(:checked) ~ .step2 .rest{display:none}
-.wrap:has(.gate:checked):has(.qd:not(:checked)) > img{display:none !important}
+.qd:not(:checked) ~ .step2 .quiz{display:none}
+.qd:checked ~ .step2 .rest{display:none}
+.nope .btn-next{display:none !important}
+html:not(.nope) .btn-send{display:none !important}
+.wrap:has(.gate:checked):has(.qd:checked) > img{display:none !important}
 .qt{margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;line-height:32px;letter-spacing:0.01em;text-transform:uppercase;color:#000;text-align:center;white-space:nowrap}
 .q{width:100%;display:flex;flex-direction:column;border-top:1px solid rgba(0,0,0,0.14);padding-top:18px}
 .q p{margin:0 0 8px;font-family:'Instrument Serif',serif;font-size:24px;line-height:30px;color:#000}
@@ -106,7 +108,7 @@ function fit0(){var w=window.innerWidth,r=document.getElementById('page');if(!r)
 addEventListener('DOMContentLoaded',function(){fit();var o=document.getElementById('oui');if(o)o.addEventListener('change',fit);});addEventListener('load',fit);addEventListener('resize',fit);})();
 </script>
 <style>html{overflow-y:scroll}</style>
-<script src="assets/guest.js?v=23"></script>
+<script src="assets/guest.js?v=24"></script>
 <style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('assets/InstrumentSerif-Regular.otf') format('opentype')}</style>
 </head>
 <body>
@@ -135,7 +137,7 @@ addEventListener('DOMContentLoaded',function(){fit();var o=document.getElementBy
 </div>
 <form class="step2" id="rsvp-form" method="post" data-endpoint="https://formspree.io/f/mzervqrv" style="width: 560px">
 <div class="quiz">
-<label for="oui" style="align-self: flex-start; cursor: pointer; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #000000; border-bottom: 1px solid #000000; padding-bottom: 2px">← Retour</label>
+<label for="qd" style="align-self: flex-start; cursor: pointer; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #000000; border-bottom: 1px solid #000000; padding-bottom: 2px">← Retour</label>
 <h2 class="qt">Rapide QCM pour mériter votre place</h2>
 <div class="q"><p>1) Quelles sont les 2 professions de William&nbsp;?</p>
 <label><input class="chk" type="checkbox" name="q1" value="a"><span class="box"></span>A. Expert-comptable</label>
@@ -149,10 +151,10 @@ addEventListener('DOMContentLoaded',function(){fit();var o=document.getElementBy
 <label><input class="chk" type="radio" name="q3" value="a"><span class="box"></span>A. L'île Maurice</label>
 <label><input class="chk" type="radio" name="q3" value="b"><span class="box"></span>B. Tahiti</label>
 <label><input class="chk" type="radio" name="q3" value="c"><span class="box"></span>C. Saint-Mandé, le paradis de William</label></div>
-<label for="qd" style="margin-top: 14px; display: flex; align-items: center; justify-content: center; min-height: 46px; box-sizing: border-box; padding: 0 36px; border: 1px solid #000000; background: transparent; color: #000000; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">Valider mes réponses</label>
+<button type="submit" style="margin-top: 14px; display: flex; align-items: center; justify-content: center; min-height: 46px; box-sizing: border-box; padding: 0 36px; border: 1px solid #000000; background: transparent; color: #000000; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; border-radius: 0">Envoyer ma réponse</button>
 </div>
 <div class="rest">
-<label for="qd" style="align-self: flex-start; cursor: pointer; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #000000; border-bottom: 1px solid #000000; padding-bottom: 2px">← Retour</label>
+<label for="oui" style="align-self: flex-start; cursor: pointer; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #000000; border-bottom: 1px solid #000000; padding-bottom: 2px">← Retour</label>
 <p style="margin: 0; width: 100%; font-family: 'Instrument Serif', serif; font-size: 24px; line-height: 32px; text-align: center; color: #000000">Entrez votre nom et prénom.</p>
 <input class="field" type="text" name="nom" required autocomplete="name" placeholder="Nom et prénom" aria-label="Nom et prénom" style="width: 100%; box-sizing: border-box; padding: 14px 16px; border: 1px solid #000000; border-radius: 0; background: transparent; color: #000000; font-family: 'Instrument Serif', serif; font-size: 20px; line-height: 28px">
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -178,7 +180,8 @@ addEventListener('DOMContentLoaded',function(){fit();var o=document.getElementBy
 </label>
 </div>
 <textarea class="field" name="mot" rows="5" placeholder="Écrire un mot aux mariés" aria-label="Écrire un mot aux mariés" style="width: 100%; box-sizing: border-box; padding: 14px 16px; border: 1px solid #000000; border-radius: 0; background: transparent; color: #000000; font-family: 'Instrument Serif', serif; font-size: 20px; line-height: 28px; resize: none"></textarea>
-<button type="submit" style="margin-top: 6px; display: flex; align-items: center; justify-content: center; min-height: 46px; box-sizing: border-box; padding: 0 36px; border: 1px solid #000000; border-radius: 0; background: transparent; color: #000000; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">Envoyer ma réponse</button>
+<button type="button" class="btn-next" style="margin-top: 6px; display: flex; align-items: center; justify-content: center; min-height: 46px; box-sizing: border-box; padding: 0 36px; border: 1px solid #000000; border-radius: 0; background: transparent; color: #000000; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">Continuer</button>
+<button type="submit" class="btn-send" style="margin-top: 6px; display: flex; align-items: center; justify-content: center; min-height: 46px; box-sizing: border-box; padding: 0 36px; border: 1px solid #000000; border-radius: 0; background: transparent; color: #000000; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">Envoyer ma réponse</button>
 </div>
 <p class="merci" role="status" style="display:none;margin:40px 0;text-align:center;font-family:'Instrument Serif',serif;font-size:26px;line-height:1.4;white-space:nowrap;color:#BF3326;text-transform:uppercase">Merci&nbsp;!<br>Votre réponse a bien été envoyée.</p>
 <p class="err" role="alert" style="display:none;margin:0;text-align:center;font-family:'Instrument Serif',serif;font-size:18px;color:#BF3326">Oups, l'envoi a échoué. Merci de réessayer.</p>
@@ -200,9 +203,10 @@ addEventListener('DOMContentLoaded',function(){fit();var o=document.getElementBy
 f.addEventListener('submit',function(e){e.preventDefault();
  var b=f.querySelector('button[type=submit]'),err=f.querySelector('.err');err.style.display='none';b.disabled=true;
  fetch(f.dataset.endpoint,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
- .then(function(r){if(!r.ok)throw 0;f.querySelector('.rest').style.display='none';f.querySelector('.merci').style.display='block';var w=document.querySelector('.wrap'),h=w.querySelector(':scope > img');if(h)h.style.display='none';w.style.justifyContent='center';w.style.padding='0';})
+ .then(function(r){if(!r.ok)throw 0;f.querySelector('.rest').style.display='none';f.querySelector('.quiz').style.display='none';f.querySelector('.merci').style.display='block';var w=document.querySelector('.wrap'),h=w.querySelector(':scope > img');if(h)h.style.display='none';w.style.justifyContent='center';w.style.padding='0';})
  .catch(function(){err.style.display='block';b.disabled=false;});});})();
 </script>
-<script>(function(){var k=document.getElementById("k3");if(!k)return;k.addEventListener("change",function(){if(!k.checked)return;document.documentElement.classList.add("nope");document.getElementById("qd").checked=true;document.getElementById("oui").checked=true;});var o=document.getElementById("oui");o.addEventListener("change",function(){var d=document.documentElement;if(!o.checked&&d.classList.contains("nope")){d.classList.remove("nope");document.getElementById("qd").checked=false;}});})();</script>
+<script>(function(){var k=document.getElementById("k3");if(!k)return;k.addEventListener("change",function(){if(!k.checked)return;document.documentElement.classList.add("nope");document.getElementById("oui").checked=true;});var o=document.getElementById("oui");o.addEventListener("change",function(){var d=document.documentElement;if(!o.checked&&d.classList.contains("nope")){d.classList.remove("nope");document.getElementById("qd").checked=false;}});})();</script>
+<script>(function(){var f=document.getElementById("rsvp-form"),b=f&&f.querySelector(".btn-next"),q=document.getElementById("qd");if(!b)return;b.addEventListener("click",function(){var n=f.querySelector("[name=nom]");if(n&&!n.reportValidity())return;q.checked=true;window.scrollTo(0,0);});})();</script>
 </body>
 </html>
