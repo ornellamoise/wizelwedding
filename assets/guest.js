@@ -108,7 +108,7 @@ window.addEventListener('message',function(e){
  if(d.event==='infoDelivery'&&d.info&&d.info.playerState===1)micon(true);
  if(d.event==='onError'){mstop();mset(MK,'off');if(mb){mb.remove();mb=null}}
 });
-var OKP=/^(programme|hebergement|rsvp)\.html$/;
+var OKP=/^(programme|hebergement|infos|rsvp)\.html$/;
 function mbtn(){
  if(mb)return;var m=location.pathname.indexOf('/m/')>=0;
  mb=document.createElement('button');mb.type='button';
