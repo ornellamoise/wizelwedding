@@ -30,8 +30,8 @@ summary::-webkit-details-marker{display:none}
 var vw=Math.min(screen.width||9999,window.innerWidth);
 var narrow=window.innerWidth<820;
 if(!location.search.includes('force')){
- if(desk&&narrow){location.replace('m/Xlocation.search+location.hash);return}
- if(!desk&&!narrow){location.replace('m/Xlocation.search+location.hash);return}}
+ if(desk&&narrow){location.replace('m/infos.html'+location.search+location.hash);return}
+ if(!desk&&!narrow){location.replace('m/infos.html'+location.search+location.hash);return}}
 function fit(){var w=window.innerWidth,r=document.getElementById('page');
  var z=Math.min(w/W,1)*0.72; if(r)r.style.zoom=z;var w2=w;var lw=w2/z,g=50/z,m=-(lw-W)/2;document.querySelectorAll('.wide').forEach(function(e){e.style.width=(lw-2*g)+'px';e.style.marginLeft=(m+g)+'px';e.style.marginRight='0'});}
 addEventListener('DOMContentLoaded',fit);addEventListener('resize',fit);})();

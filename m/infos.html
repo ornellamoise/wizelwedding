@@ -31,8 +31,8 @@ html,body{overflow-x:hidden}
 var vw=Math.min(screen.width||9999,window.innerWidth);
 var narrow=window.innerWidth<820;
 if(!location.search.includes('force')){
- if(desk&&narrow){location.replace('Xlocation.search+location.hash);return}
- if(!desk&&!narrow){location.replace('Xlocation.search+location.hash);return}}
+ if(desk&&narrow){location.replace('../infos.html'+location.search+location.hash);return}
+ if(!desk&&!narrow){location.replace('../infos.html'+location.search+location.hash);return}}
 function fit(){var w=window.innerWidth,r=document.getElementById('page');
  var z=((w<W||!desk&&w>W)?w/W:1)*0.8; if(r)r.style.zoom=z;var lw=w/z,m=-(lw-W)/2;document.querySelectorAll('.fl').forEach(function(e){e.style.left=m+'px';e.style.right=m+'px'});}
 addEventListener('DOMContentLoaded',fit);addEventListener('resize',fit);})();
