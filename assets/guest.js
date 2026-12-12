@@ -63,10 +63,11 @@ function welcome(){
  if(!guest||!/programme\.html/.test(location.pathname))return;
  var h=document.querySelector('header');if(!h)return;
  var m=location.pathname.indexOf('/m/')>=0,d=document.createElement('div');
- d.textContent='Bienvenue '+(guest.p||'');
+ d.className='wwwel';d.textContent='Bienvenue '+(guest.p||'');
  d.style.cssText="position:relative;z-index:1;text-align:center;font-family:'Instrument Serif',serif;font-weight:400;text-transform:uppercase;color:#BF3326;"+(m?'font-size:18px;line-height:24px;letter-spacing:.1em;padding-top:23px;margin-bottom:-12px':'font-size:23px;line-height:30px;letter-spacing:.1em;padding-top:33px;margin-bottom:-18px');
  h.parentNode.insertBefore(d,h.nextSibling);
 }
+window.__wwGuest=function(){var o=document.querySelector('.wwwel');if(o)o.parentNode.removeChild(o);welcome();rsvp()};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',welcome);else welcome();
 function init(){
  if(guest||!WORKER_URL)return;
