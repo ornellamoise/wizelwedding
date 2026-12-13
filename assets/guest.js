@@ -64,7 +64,7 @@ function welcome(){
  var h=document.querySelector('header');if(!h)return;
  var m=location.pathname.indexOf('/m/')>=0,d=document.createElement('div');
  d.className='wwwel';d.textContent='Bienvenue '+(guest.p||'');
- d.style.cssText="position:relative;z-index:1;text-align:center;font-family:'Instrument Serif',serif;font-weight:400;text-transform:uppercase;color:#BF3326;"+(m?'font-size:18px;line-height:24px;letter-spacing:.1em;padding-top:23px;margin-bottom:-12px':'font-size:23px;line-height:30px;letter-spacing:.1em;padding-top:33px;margin-bottom:-18px');
+ d.style.cssText="position:relative;z-index:1;text-align:center;font-family:'Instrument Serif',serif;font-weight:400;text-transform:uppercase;color:#BF3326;"+(m?'font-size:22px;line-height:29px;letter-spacing:.1em;padding-top:23px;margin-bottom:-17px':'font-size:28px;line-height:36px;letter-spacing:.1em;padding-top:33px;margin-bottom:-24px');
  h.parentNode.insertBefore(d,h.nextSibling);
 }
 window.__wwGuest=function(){var o=document.querySelector('.wwwel');if(o)o.parentNode.removeChild(o);welcome();rsvp()};
