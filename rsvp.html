@@ -213,7 +213,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
  if(qq.checked){
   var ok={q1:'c',q2:'a',q3:'c'},n=0;for(var k in ok){var c=f.querySelector('input[name='+k+']:checked');if(c&&c.value===ok[k])n++}
   var sc=Math.round(n/3*100),m=f.querySelector('.merci');
-  m.innerHTML+='<br><br>Vous avez '+sc+'&nbsp;% de bonnes réponses';
+  m.innerHTML='Vous avez '+sc+'&nbsp;% de bonnes réponses';
   f.querySelector('.rest').style.display='none';f.querySelector('.quiz').style.display='none';m.style.display='block';wrapC();window.scrollTo(0,0);return}
  if(!d.classList.contains('nope')){f.querySelector('.btn-next').click();return}
  var b=f.querySelector('.btn-send');err.style.display='none';b.disabled=true;
