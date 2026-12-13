@@ -63,8 +63,8 @@ function welcome(){
  if(!guest||!/programme\.html/.test(location.pathname))return;
  var h=document.querySelector('header');if(!h)return;
  var m=location.pathname.indexOf('/m/')>=0,d=document.createElement('div');
- d.className='wwwel';var sp=document.createElement('span');sp.textContent='Bienvenue '+(guest.p||'');sp.style.cssText='display:inline-block;background:#BF3326;color:#fff;'+(m?'padding:5px 14px 4px;line-height:26px':'padding:6px 20px 5px;line-height:32px');d.appendChild(sp);
- d.style.cssText="position:relative;z-index:1;text-align:center;font-family:'Instrument Serif',serif;font-weight:400;text-transform:uppercase;color:#fff;"+(m?'font-size:22px;line-height:29px;letter-spacing:.1em;padding-top:23px;margin-bottom:-14px':'font-size:28px;line-height:36px;letter-spacing:.1em;padding-top:33px;margin-bottom:-24px');
+ d.className='wwwel';var sp=document.createElement('span');sp.textContent='Bienvenue '+(guest.p||'');sp.style.cssText='display:inline-block;background:transparent;border:1px solid #BF3326;color:#000;'+(m?'padding:4px 14px 3px;line-height:26px':'padding:5px 20px 4px;line-height:32px');d.appendChild(sp);
+ d.style.cssText="position:relative;z-index:1;text-align:center;font-family:'Instrument Serif',serif;font-weight:400;text-transform:uppercase;color:#000;"+(m?'font-size:22px;line-height:29px;letter-spacing:.1em;padding-top:23px;margin-bottom:-14px':'font-size:28px;line-height:36px;letter-spacing:.1em;padding-top:33px;margin-bottom:-24px');
  h.parentNode.insertBefore(d,h.nextSibling);
 }
 window.__wwGuest=function(){var o=document.querySelector('.wwwel');if(o)o.parentNode.removeChild(o);welcome();rsvp()};
