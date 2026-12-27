@@ -54,7 +54,7 @@ function open_(a){
   btn.disabled=true;err.textContent='';try{mbegin()}catch(e){}
   fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tel:tel})})
   .then(function(r){if(r.status===404)throw 404;if(!r.ok)throw 0;return r.json()})
-  .then(function(g){guest={p:g.prenom,f:g.nom,t:tel,a:g.acc||[]};save(guest);
+  .then(function(g){guest={p:g.prenom,f:g.nom,t:tel,a:g.acc||[],mo:g.mo?1:0};save(guest);
    buildShell('programme.html');})
   .catch(function(c){mstop();mset(MK,'off');btn.disabled=false;err.textContent=c===404?'Numéro non reconnu. Contactez Ornella et William.':'Un problème est survenu, réessayez.';});
  });
@@ -67,8 +67,29 @@ function welcome(){
  d.style.cssText="position:relative;z-index:1;text-align:center;font-family:'Instrument Serif',serif;font-weight:400;text-transform:uppercase;color:#000;"+(m?'font-size:22px;line-height:29px;letter-spacing:.1em;padding-top:23px;margin-bottom:-14px':'font-size:28px;line-height:36px;letter-spacing:.1em;padding-top:33px;margin-bottom:-24px');
  h.parentNode.insertBefore(d,h.nextSibling);
 }
-window.__wwGuest=function(){var o=document.querySelector('.wwwel');if(o)o.parentNode.removeChild(o);welcome();rsvp()};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',welcome);else welcome();
+/* Invités « Mairie seulement » (guest.mo=1) : onglet « La Mairie », pas de Welcome Party / Houppa, 3 photos */
+function mo(){
+ if(!guest||!guest.mo)return;
+ var m=location.pathname.indexOf('/m/')>=0,pre=m?'../':'',$=function(s){return [].slice.call(document.querySelectorAll(s))};
+ $('nav[aria-label="Navigation principale"] a').forEach(function(a){var h=a.getAttribute('href')||'';
+  if(/infos|hebergement/.test(h))a.style.display='none';
+  else if(/programme/.test(h)&&a.textContent.trim().toLowerCase()==='programme')a.textContent='La Mairie'});
+ if(m&&/programme\.html/.test(location.pathname)){
+  $('img[src*="cp-prog-l"]').forEach(function(e){e.style.display='none'});
+  $('img[src*="cp-lieu-l"]').forEach(function(e){e.parentNode.style.display='none'});
+  var pg=document.getElementById('page');if(pg&&pg.firstElementChild&&pg.firstElementChild.tagName==='DIV')pg.firstElementChild.style.minHeight='0';
+  $('section[aria-label="Welcome party"],section[aria-label="Houppa"],.fullimg').forEach(function(e){e.style.display='none'});
+  var s=document.querySelector('section[aria-label="Mairie"]');
+  if(s&&!document.querySelector('.wwmo3')){var d=document.createElement('div');d.className='wwmo3';
+   d.style.cssText='display:flex;width:'+(m?390:1440)+'px;margin:8px 0 32px;flex:none';
+   ['61048befa4412ee644d9f3bf8158cb56.jpg','rsvp-couple.jpg','cc7de1b57f58bb8ad74d695ddb453902.jpg'].forEach(function(f){var i=document.createElement('img');i.src=pre+'assets/'+f;i.alt='Ornella et William';i.style.cssText='display:block;flex:1 1 0;width:0;min-width:0;height:'+(m?190:520)+'px;object-fit:cover';d.appendChild(i)});
+   s.parentNode.insertBefore(d,s.nextSibling)}}
+ if(m&&/rsvp\.html/.test(location.pathname)){
+  $('input[name=welcome],input[name=houppa]').forEach(function(i){var l=i.closest('label');if(l)l.style.display='none'});
+  $('input[name=cars]').forEach(function(i){var l=i.closest('.q');if(l)l.style.display='none'})}
+}
+window.__wwGuest=function(){var o=document.querySelector('.wwwel');if(o)o.parentNode.removeChild(o);welcome();rsvp();mo()};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){welcome();mo()});else{welcome();mo()}
 function init(){
  if(guest||!WORKER_URL)return;
  var home=/(^|\/)(index\.html)?$/.test(location.pathname);
