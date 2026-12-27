@@ -83,7 +83,9 @@ function mo(){
   if(s&&!document.querySelector('.wwmo3')){var d=document.createElement('div');d.className='wwmo3';
    d.style.cssText='display:flex;width:'+(m?390:1440)+'px;margin:8px 0 32px;flex:none';
    ['61048befa4412ee644d9f3bf8158cb56.jpg','rsvp-couple.jpg','cc7de1b57f58bb8ad74d695ddb453902.jpg'].forEach(function(f){var i=document.createElement('img');i.src=pre+'assets/'+f;i.alt='Ornella et William';i.style.cssText='display:block;flex:1 1 0;width:0;min-width:0;height:'+(m?190:520)+'px;object-fit:cover';d.appendChild(i)});
-   s.parentNode.insertBefore(d,s.nextSibling)}}
+   s.parentNode.insertBefore(d,s.nextSibling)}
+  var pm=function(){var r=document.getElementById('page'),e=document.querySelector('.wwmo3');if(!r||!e)return;var z=parseFloat(r.style.zoom)||1,lw=window.innerWidth/z;e.style.width=lw+'px';e.style.marginLeft=(-(lw-390)/2)+'px'};
+  pm();setTimeout(pm,300);if(!window.__wwpm){window.__wwpm=1;window.addEventListener('resize',function(){setTimeout(pm,50)})}}
  if(m&&/rsvp\.html/.test(location.pathname)){
   $('input[name=welcome],input[name=houppa]').forEach(function(i){var l=i.closest('label');if(l)l.style.display='none'});
   $('input[name=cars]').forEach(function(i){var l=i.closest('.q');if(l)l.style.display='none'})}
